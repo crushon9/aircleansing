@@ -42,9 +42,9 @@ header{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;paddi
 header .wrap{display:flex;align-items:center;gap:32px;min-height:64px}
 .logo{margin-right:auto;flex:none}.logo img,img.logo{height:36px;width:auto}
 nav{display:flex;gap:28px}
-nav a{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+nav a{display:flex;align-items:center;min-height:44px;font-size:18px;font-weight:500;white-space:nowrap;text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
-header .btn{min-height:44px;padding:0 18px;font-size:15px}
+header .btn{min-height:44px;padding:0 18px;font-size:16px}
 
 .hero{--h:max(520px,min(780px,100vh - 64px));position:relative;background:var(--forest);color:#fff;padding-block:0;overflow:hidden}
 .hero .wrap{position:relative;z-index:1;display:flex;align-items:center;min-height:var(--h)}
@@ -135,7 +135,7 @@ footer .logo{margin-bottom:20px}
 footer span{display:inline-block;margin-right:20px}
 
 @media(min-width:1501px){.hero picture{-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%,#000 80%,#0000);mask-image:linear-gradient(90deg,#0000,#000 34%,#000 80%,#0000)}}
-@media(max-width:1000px){nav{gap:18px}}
+@media(max-width:1060px){nav{gap:18px}nav a{font-size:16px}}
 @media(max-width:900px){nav{display:none}}
 @media(max-width:760px){
  .spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
