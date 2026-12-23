@@ -51,6 +51,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .hero picture{position:absolute;top:0;right:max(0px,50vw - 750px);width:min(66%,1.3*var(--h));height:var(--h);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%)}
 .hero img{position:absolute;left:50%;transform:translateX(-50%);width:calc(1.3*var(--h));max-width:none;height:100%;object-fit:cover;object-position:50% 49%}
 .hero picture{--s:calc(1.3*var(--h));--t:calc(-.1523*var(--s))}
+#story blockquote{position:relative;margin:34px 0;padding-left:44px}
+#story blockquote::before{content:"“";position:absolute;left:0;top:-6px;font:600 64px/1 var(--serif);color:#d9b36c}
+#story .q{font-size:20px;color:#fff;margin-bottom:14px}
 .hero video{position:absolute;left:calc(50% - .2846*var(--s));top:var(--t);width:calc(.584*var(--s));height:calc(1.0377*var(--s));object-fit:fill;transition:opacity 1s;-webkit-mask-image:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000);mask-image:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000)}
 .hero video.end{opacity:0}
 .hero p{max-width:21em;text-wrap:balance;margin:24px 0 34px;font-size:19px;color:#dfe8dd}
@@ -233,8 +236,8 @@ footer span{display:inline-block;margin-right:20px}
 <section id="story"><div class="wrap">
  <img src="images/ceo.webp" width="420" height="560" loading="lazy" alt="르셀라 조승아 대표">
  <div>
-  <h2>매일 머무는 공간을 위한 르셀라</h2>
-  <p>르셀라는 집과 차 안에서 매일 쓰는 탈취제와 방향제를 만듭니다. 첫 제품은 편백수를 바탕으로 한 에어클렌징 비타 피톤치드입니다. 무거운 숲 향 대신 베르가못을 더해 산뜻하게 마무리했습니다.</p>
+  <h2>공간의 향기가<br>당신의 하루를<br>결정합니다.</h2>
+  <blockquote><p class="q">매일 머무는 공간의 향기가<br>곧 하루의 기분을 좌우합니다.</p><p>숲을 닮은 산뜻한 향기로<br>더 아늑하고 편안한 일상을 만들어 보세요.</p></blockquote>
   <div class="who"><h3>조승아 대표</h3><ul><li>맞춤형화장품조제관리사</li><li>아로마전문지도사 2급</li><li>피부미용 국가기술자격</li></ul></div>
  </div>
 </div></section>
