@@ -214,7 +214,7 @@ footer span{display:inline-block;margin-right:20px}
   <ol class="steps">
    <li><h3>1. 여러 번 흔들기</h3><p>오일과 물이 고르게 섞이도록 흔듭니다.</p></li>
    <li><h3>2. 거리를 두고 뿌리기</h3><p>한곳이 흠뻑 젖지 않게 가볍게 뿌립니다.</p></li>
-   <li><h3>3. 말리고 환기하기</h3><p>뿌린 곳을 말리고 창문을 열어 줍니다.</p></li>
+   <li><h3>3. 그대로 말리기</h3><p>닦아낼 필요 없이 금방 마릅니다. 창문을 열기 어려운 겨울에도 쓰기 편해요.</p></li>
   </ol>
  </div>
  <div class="mix">
@@ -246,7 +246,7 @@ footer span{display:inline-block;margin-right:20px}
   <details open><summary>왜 흔들어 써야 하나요?</summary><p>르셀라의 C3 공법은 계면활성제 대신, 오일을 미세한 입자로 쪼개 물속에 고르게 퍼뜨리는 콜로이드 분산 방식을 씁니다. 오일과 물을 붙잡아 두는 성분이 없어서 가만히 두면 오일 입자가 위로 모일 수 있어요. 쓰기 전에 여러 번 흔들면 입자가 다시 고르게 퍼져, 처음부터 끝까지 일정한 향으로 뿌릴 수 있습니다.</p></details>
   <details><summary>어떤 향인가요?</summary><p>상큼한 베르가못 감귤 향에 은은한 편백향이 이어집니다.</p></details>
   <details><summary>피톤치드는 무엇인가요?</summary><p>식물이 스스로를 보호하려고 내보내는 휘발성 성분입니다. 숲에 들어섰을 때 느껴지는 상쾌한 향을 이룹니다.</p></details>
-  <details><summary>차 안에서도 쓸 수 있나요?</summary><p>네, 자동차 실내용으로 신고된 제품입니다. 뿌린 뒤에는 환기해 주세요.</p></details>
+  <details><summary>차 안에서도 쓸 수 있나요?</summary><p>네, 자동차 실내용으로 신고된 제품입니다. 타기 전에 가볍게 뿌려 주세요.</p></details>
   <details><summary>얼마나 오래 쓸 수 있나요?</summary><p>개봉 전에는 제조일로부터 18개월, 개봉한 뒤에는 6개월입니다.</p></details>
   <details><summary>정품은 어디에서 살 수 있나요?</summary><p>르셀라가 쿠팡에서 직접 판매합니다. 판매대행은 맡기지 않으니, 구매하기 버튼으로 연결되는 상품을 확인해 주세요.</p></details>
  </div>
@@ -310,11 +310,11 @@ const pick=i=>{const r=$('ring').style;r.left=ing[i][2]+'%';r.top=ing[i][3]+'%';
 ing.forEach((_,i)=>$('ing'+i).addEventListener('click',()=>pick(i)));pick(0);
 $('spots').innerHTML=[
  ['room','방과 거실','하루 동안 밴 생활 냄새에'],
- ['car','차 안','타기 전에 뿌리고 환기하세요'],
+ ['car','차 안','타기 전에 가볍게 뿌려 주세요'],
  ['clothes','침구와 옷','뿌린 뒤 충분히 말려 주세요'],
- ['shoes','신발장','문을 열고 뿌린 뒤 환기하세요'],
+ ['shoes','신발장','문을 열고 안쪽에 가볍게 뿌려 주세요'],
  ['kitchen','주방','요리하고 난 뒤 남은 냄새에'],
- ['bath','화장실','사용한 뒤 환기하면서']].map(s=>`<figure><img src="images/${s[0]}.webp" alt="${s[1]}" loading="lazy" width="900" height="1125"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join('');
+ ['bath','화장실','사용한 뒤 가볍게 한 번']].map(s=>`<figure><img src="images/${s[0]}.webp" alt="${s[1]}" loading="lazy" width="900" height="1125"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join('');
 // 첫 화면 영상은 한 번만 재생하고, 끝나거나 재생할 수 없으면 정지 사진으로 넘어갑니다.
 const film=$('film'),still=()=>film.classList.add('end');
 film.addEventListener('ended',still);film.addEventListener('error',still);
