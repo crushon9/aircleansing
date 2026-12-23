@@ -109,8 +109,9 @@ dt{color:var(--soft)}dd{font-weight:500}
 .care ul{padding-left:1.1em;display:grid;gap:6px}
 
 #story{background:var(--forest);color:#fff}
-#story .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px clamp(32px,7vw,110px);align-items:center}
+#story .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px clamp(32px,7vw,110px);align-items:center}
 #story img{width:100%}
+@media(min-width:901px){#story .wrap{grid-template-columns:minmax(0,410px) minmax(0,1fr);align-items:stretch}#story img{height:0;min-height:calc(100% - 18px);margin-top:10px;object-fit:cover;object-position:50% 20%}}
 #story h2{margin-bottom:24px}
 .who{margin-top:32px;padding-top:24px;border-top:1px solid #ffffff40}
 .who ul{list-style:none;margin-top:8px;color:#dfe8dd}
