@@ -102,10 +102,10 @@ dt{color:var(--soft)}dd{font-weight:500}
 .mix button{min-height:52px;padding:0 26px;border:0;border-radius:4px;background:#fff;color:var(--leaf);font:600 17px var(--sans);cursor:pointer}
 .mix p{min-height:5.1em;max-width:22em}
 
-.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px;margin-top:44px}
-.spots img{width:100%;aspect-ratio:1;object-fit:cover}
-.spots figcaption{margin-top:14px}
-.spots p{color:var(--soft);font-size:16px}
+.spots{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 16px;margin-top:44px}
+.spots li{grid-column:span 2}.spots li:nth-child(-n+2){grid-column:span 3}
+.spots img{display:block;width:100%;margin-bottom:14px}
+.spots p{text-wrap:balance;color:var(--soft);font-size:16px}
 .care{margin-top:56px;padding:28px 30px;border:1px solid var(--line);display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px 40px}
 .care ul{padding-left:1.1em;display:grid;gap:6px}
 
@@ -138,7 +138,7 @@ footer span{display:inline-block;margin-right:20px}
 @media(max-width:1060px){nav{gap:18px}nav a{font-size:16px}}
 @media(max-width:900px){nav{display:none}}
 @media(max-width:760px){
- .spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+ .spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.spots li{grid-column:span 1}.spots li:nth-child(-n+2),.spots li:last-child{grid-column:span 2}.spots li:last-child img{aspect-ratio:1.54;object-fit:cover}
  header{padding-block:0}header .wrap{gap:14px;min-height:60px}
  nav{display:none}
  .hero{padding:0}.hero .wrap{display:block;min-height:0;padding:0 var(--gut) 56px;margin-top:-22px}
@@ -234,8 +234,14 @@ footer span{display:inline-block;margin-right:20px}
 
 <section id="places"><div class="wrap">
  <h2>누구나 머물고 싶어지는<br>공간으로</h2>
- <p class="lead">방과 거실부터 차 안, 침구와 옷까지 냄새가 신경 쓰이는 곳에 활용해 보세요.</p>
- <div class="spots" id="spots"></div>
+ <p class="lead">제품 라벨에 담은 다섯 가지 사용처입니다. 냄새가 신경 쓰이는 곳에 활용해 보세요.</p>
+ <ul class="spots">
+  <li><img src="images/use-1.webp" width="1240" height="800" loading="lazy" alt="침실, 거실, 자동차 안"><h3>나의 공간</h3><p>방, 거실, 자동차처럼 편히 쉬는 공간에</p></li>
+  <li><img src="images/use-2.webp" width="1240" height="800" loading="lazy" alt="침구, 옷장, 담요"><h3>패브릭 케어</h3><p>침구와 옷 같은 섬유 제품에. 뿌린 뒤 충분히 말려 주세요.</p></li>
+  <li><img src="images/use-3.webp" width="900" height="900" loading="lazy" alt="장난감과 반려동물 방석"><h3>특별한 케어</h3><p>유아·반려동물 용품이 있는 공간의 냄새에. 입에 닿는 물건은 피해 주세요.</p></li>
+  <li><img src="images/use-4.webp" width="900" height="900" loading="lazy" alt="신발장, 주방, 세면장"><h3>환경 개선</h3><p>세면장, 주방, 신발장에 남은 냄새에</p></li>
+  <li><img src="images/use-5.webp" width="900" height="900" loading="lazy" alt="연기가 나는 생선 구이"><h3>집중 탈취</h3><p>담배, 음식처럼 불쾌한 냄새가 남은 곳에</p></li>
+ </ul>
  <div class="care"><h3>쓰기 전에 확인하세요</h3><ul>
   <li>사용방법과 사용상 주의사항을 지켜 사용하세요.</li>
   <li>사람이나 동물에게 직접 뿌리지 마세요.</li>
@@ -313,13 +319,6 @@ const ing=[
 $('ing').innerHTML=ing.map((x,i)=>`<li><button type="button" id="ing${i}" aria-pressed="${!i}"><strong>${x[0]}</strong><span>${x[1]}</span></button></li>`).join('');
 const pick=i=>{const r=$('ring').style;r.left=ing[i][2]+'%';r.top=ing[i][3]+'%';r.width=ing[i][4]+'%';r.height=ing[i][5]+'%';ing.forEach((_,k)=>$('ing'+k).setAttribute('aria-pressed',k===i))};
 ing.forEach((_,i)=>$('ing'+i).addEventListener('click',()=>pick(i)));pick(0);
-$('spots').innerHTML=[
- ['room','방과 거실','하루 동안 밴 생활 냄새에'],
- ['car','차 안','타기 전에 가볍게 뿌려 주세요'],
- ['clothes','침구와 옷','뿌린 뒤 충분히 말려 주세요'],
- ['shoes','신발장','문을 열고 안쪽에 가볍게 뿌려 주세요'],
- ['kitchen','주방','요리하고 난 뒤 남은 냄새에'],
- ['bath','화장실','사용한 뒤 가볍게 한 번']].map(s=>`<figure><img src="images/${s[0]}.webp" alt="${s[1]}" loading="lazy" width="900" height="1125"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join('');
 // 첫 화면 영상은 한 번만 재생하고, 끝나거나 재생할 수 없으면 정지 사진으로 넘어갑니다.
 const film=$('film'),still=()=>film.classList.add('end');
 film.addEventListener('ended',still);film.addEventListener('error',still);

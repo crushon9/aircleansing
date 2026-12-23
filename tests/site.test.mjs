@@ -22,9 +22,8 @@ test("제품 신고번호, 사업자 정보, 구매 링크가 있다", () => {
 test("페이지 안 링크와 파일이 모두 있다", async () => {
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `#${id}`);
   const files = [...html.matchAll(/(?:src|srcset|poster|href)="((?:images\/|favicon)[^"$]+)"/g)].map((m) => m[1]);
-  const spots = [...html.matchAll(/^ \['(\w+)','/gm)].map((m) => `images/${m[1]}.webp`);
-  assert.equal(spots.length, 6);
-  await Promise.all([...files, ...spots, "images/og.jpg", "404.html", "robots.txt", "sitemap.xml"].map((f) => access(out(f))));
+  assert.equal(files.filter((f) => f.startsWith("images/use-")).length, 5);
+  await Promise.all([...files, "images/og.jpg", "404.html", "robots.txt", "sitemap.xml"].map((f) => access(out(f))));
 });
 
 test("보안 헤더를 유지한다", async () => {
