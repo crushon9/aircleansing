@@ -300,9 +300,9 @@ footer span{display:inline-block;margin-right:20px}
 {
 const $=i=>document.getElementById(i);
 const ing=[
- ['편백수와 편백 오일','물은 편백수를 쓰고, 편백 오일로 차분한 나무 향을 더했습니다.',25.5,51,33,38],
+ ['베르가못 오일','이탈리아 베르가못의 감귤 향으로 상큼하게 시작합니다.',44.5,66,36,20],
  ['프랑스 해안송 오일','소나무의 선명한 초록 향을 더합니다.',45.5,49,29,34],
- ['베르가못 오일','이탈리아 베르가못의 감귤 향으로 상큼하게 마무리합니다.',44.5,66,36,20],
+ ['편백수와 편백 오일','편백수에 편백 오일을 더해 차분한 편백향으로 은은히 마무리합니다.',25.5,51,33,38],
  ['비타민 B3와 B5','나이아신아마이드와 판테놀을 함께 담아 공간에 맑고 산뜻한 에너지를 더합니다.',69,45,28,20]];
 $('ing').innerHTML=ing.map((x,i)=>`<li><button type="button" id="ing${i}" aria-pressed="${!i}"><strong>${x[0]}</strong><span>${x[1]}</span></button></li>`).join('');
 const pick=i=>{const r=$('ring').style;r.left=ing[i][2]+'%';r.top=ing[i][3]+'%';r.width=ing[i][4]+'%';r.height=ing[i][5]+'%';ing.forEach((_,k)=>$('ing'+k).setAttribute('aria-pressed',k===i))};
