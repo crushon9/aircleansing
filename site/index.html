@@ -87,7 +87,10 @@ dt{color:var(--soft)}dd{font-weight:500}
 .why b{display:block;font:500 clamp(52px,6vw,84px)/1.1 var(--serif);color:var(--leaf);margin-bottom:18px}
 .why p,.proc p{color:var(--soft);margin-top:6px}
 .proc{list-style:none;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 16px}
-.proc img{width:100%;margin-bottom:16px}
+.proc img{width:100%;margin-bottom:16px}.proc strong{color:var(--leaf)}
+.made{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;align-items:center}
+.made figure{margin:0}.made img{display:block;width:100%}.made figcaption{margin-top:12px;color:var(--leaf);font-size:19px;font-weight:600}
+.made>div{grid-column:span 2;padding-left:clamp(0px,3vw,44px)}.made h3{font:600 clamp(23px,2.3vw,32px)/1.45 var(--serif)}.made p{margin-top:16px;max-width:27em;color:var(--soft)}.made small{display:block;margin-top:14px;font-size:14px;color:var(--soft)}
 
 #use{overflow-x:clip;background:var(--leaf);color:#fff}
 #use .lead{color:#dce8d8}
@@ -151,6 +154,7 @@ footer span{display:inline-block;margin-right:20px}
  .why>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
  .why b{font-size:40px;margin:0}
  .proc{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.proc p{font-size:16px}
+ .made{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;margin-top:44px}.made>div{padding-left:0}
  #story img{max-width:300px}
  #story blockquote{padding:0 0 0 38px;margin-bottom:54px}#story blockquote p{font-size:18px}#story blockquote::after{bottom:-52px}
  .logo img,img.logo{height:32px}
@@ -186,14 +190,19 @@ footer span{display:inline-block;margin-right:20px}
 </div></section>
 
 <section id="process"><div class="wrap">
- <h2>국내산 편백 잎에서<br>편백수가 되기까지</h2>
- <p class="lead">좋은 원료에서 시작해 정성스러운 공정으로 완성합니다. 르셀라의 편백수는 100% 국내산 편백으로 만들고, 아래는 실제 작업 현장입니다.</p>
+ <h2>국내산 편백 잎에서<br>편백수와 편백 오일까지</h2>
+ <p class="lead">르셀라의 편백수는 100% 국내산 편백으로 만듭니다.<br>아래 네 장은 실제 작업 현장 사진입니다.</p>
  <ol class="proc">
-  <li><img src="images/p1.webp" width="900" height="1125" loading="lazy" alt="트럭에 가득 실린 편백 잎"><h3>1. 들여오기</h3><p>국내에서 자란 편백의 잎과 가지를 골라 옮깁니다.</p></li>
-  <li><img src="images/p2.webp" width="900" height="1125" loading="lazy" alt="편백 잎을 두 손으로 고르는 작업자"><h3>2. 파쇄</h3><p>추출하기 알맞은 크기로 잘게 부숩니다.</p></li>
-  <li><img src="images/p3.webp" width="900" height="1125" loading="lazy" alt="고압수로 편백 잎을 씻는 모습"><h3>3. 고압 세척</h3><p>높은 수압으로 잎에 붙은 불순물을 씻어 냅니다.</p></li>
-  <li><img src="images/p4.webp" width="900" height="1125" loading="lazy" alt="스테인리스 추출기"><h3>4. 추출과 여과</h3><p>104~110도를 유지하며 편백수와 편백 오일을 얻습니다.</p></li>
+  <li><img src="images/p1.webp" width="900" height="1125" loading="lazy" alt="트럭에 가득 실린 편백 잎"><h3>1. 편백 원료 채취</h3><p>국내 편백숲에서 자란 편백을 선별해 제조 시설로 옮깁니다.</p></li>
+  <li><img src="images/p2.webp" width="900" height="1125" loading="lazy" alt="편백 잎을 두 손으로 고르는 작업자"><h3>2. 편백 잎 파쇄</h3><p>편백 잎과 줄기를 추출에 알맞은 크기로 파쇄합니다.</p></li>
+  <li><img src="images/p3.webp" width="900" height="1125" loading="lazy" alt="고압수로 편백 잎을 씻는 모습"><h3>3. 고압 세척</h3><p>편백 잎을 고압으로 깨끗하게 세척해 불순물을 제거합니다.</p></li>
+  <li><img src="images/p4.webp" width="900" height="1125" loading="lazy" alt="스테인리스 추출기"><h3>4. 추출과 필터링</h3><p><strong>104~110도</strong>를 일정하게 유지해, 타지 않게 추출하고 걸러 냅니다.</p></li>
  </ol>
+ <div class="made">
+  <figure><img src="images/p5.webp" width="640" height="800" loading="lazy" alt="비커에 담기는 맑은 편백수"><figcaption>편백수</figcaption></figure>
+  <figure><img src="images/p6.webp" width="640" height="800" loading="lazy" alt="비커에 담기는 연둣빛 편백 오일"><figcaption>편백 오일</figcaption></figure>
+  <div><h3>좋은 원료에서 시작해,<br>정성스러운 공정으로 완성합니다.</h3><p>편백 원료의 선별부터 세척, 추출, 여과, 교반 그리고 포장까지 르셀라는 모든 제조 과정을 세심하게 관리합니다.</p><small>비커 사진은 이해를 돕기 위한 이미지입니다.</small></div>
+ </div>
 </div></section>
 
 <section id="why"><div class="wrap">
