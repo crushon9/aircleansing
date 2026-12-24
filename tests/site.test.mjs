@@ -32,3 +32,8 @@ test("보안 헤더를 유지한다", async () => {
   assert.match(headers, /X-Frame-Options:\s*DENY/i);
   assert.match(headers, /frame-ancestors\s+'none'/i);
 });
+
+test("문의 양식에 접수 키와 개인정보 안내가 있다", async () => {
+  assert.match(html, /name="access_key" value="[0-9a-f-]{36}"/);
+  await access(out("privacy.html"));
+});
