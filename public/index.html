@@ -398,8 +398,8 @@ footer span{display:inline-block;margin-right:20px}
    <label><input type="checkbox" name="관심 용량" value="500ml">500ml (No.5 : C3)</label>
    <label><input type="checkbox" name="관심 용량" value="2L·5L(출시 예정)">대용량 2L·5L (출시 예정)</label></div></fieldset>
   <fieldset class="pick"><legend>필요한 서류<small>선택</small></legend><div>
-   <label><input type="checkbox" name="견적서" value="필요">견적서</label>
-   <label><input type="checkbox" name="세금계산서" value="필요">세금계산서</label></div></fieldset>
+   <label><input type="checkbox" name="필요 서류" value="견적서">견적서</label>
+   <label><input type="checkbox" name="필요 서류" value="세금계산서">세금계산서</label></div></fieldset>
   <label><span class="t">희망 납품 시기<small>선택</small></span><input name="희망 납품 시기" maxlength="60" placeholder="예: 2027년 1월 중"></label>
   <label><span class="t">문의 내용<small>선택</small></span><textarea name="message" maxlength="2000" placeholder="사용하실 공간, 정확한 수량 등 궁금한 점을 적어 주세요."></textarea></label>
   <div class="agree">
@@ -448,6 +448,7 @@ tel.addEventListener('input',either);mail.addEventListener('input',either);eithe
 const letter=()=>{const all=new FormData(ask),out=new FormData(),lines=[];
  for(const k of new Set(all.keys())){const v=all.getAll(k).map(x=>x.trim()).filter(Boolean).join(', ');
   if(!v||k==='message')continue;if(/^[a-z_]+$/.test(k))out.append(k,v);else lines.push(`[${k}] ${v}`)}
+ if(!all.has('필요 서류'))lines.push('[필요 서류] 선택 안 함');
  const note=all.get('message').trim();if(note)lines.push(`[문의 내용] ${note}`);
  out.append('message',lines.join('\n'));return out};
 ask.addEventListener('submit',async e=>{e.preventDefault();
