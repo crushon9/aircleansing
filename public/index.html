@@ -134,9 +134,18 @@ details p{padding:0 0 24px 1.1em;color:var(--soft);max-width:44em}
 #buy .btn{background:var(--leaf);color:#fff}
 #buy .btn:hover{background:#264b2b}
 #buy p{margin-top:18px;color:#3f4d43}
-#inquiry{background:#f5f2ee}
-#inquiry .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px clamp(32px,7vw,110px);align-items:start}
-#inquiry .tel{margin-top:24px;color:var(--soft)}
+#buy .go{display:flex;flex-wrap:wrap;gap:12px}
+#inqopen{min-height:52px;padding:0 26px;border:1px solid var(--leaf);border-radius:4px;background:none;color:var(--leaf);font:600 17px var(--sans);cursor:pointer}
+#inqopen:hover{background:#fff}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(720px,100vw - 40px);max-width:none;max-height:min(860px,100dvh - 48px);padding:0;border:0;border-radius:6px;background:#f5f2ee;color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#10221ab3}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 14px 32px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:24px}
+.x{flex:none;width:48px;height:48px;border:0;background:linear-gradient(45deg,#0000 47.5%,currentColor 47.5% 52.5%,#0000 52.5%) center/20px 20px no-repeat,linear-gradient(-45deg,#0000 47.5%,currentColor 47.5% 52.5%,#0000 52.5%) center/20px 20px no-repeat;color:inherit;cursor:pointer}
+.body{overflow-y:auto;overscroll-behavior:contain;padding:24px 32px 36px}
+.intro{margin-bottom:28px;color:var(--soft)}
 form{display:grid;gap:26px}
 fieldset{border:0;margin:0;padding:0}
 form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
@@ -157,11 +166,12 @@ form :focus-visible,.pick label:has(:focus-visible){outline:3px solid var(--leaf
 .agree input{flex:none;width:22px;height:22px;margin:4px 0 0;accent-color:var(--leaf)}
 .agree details{border:0;margin-left:34px}.agree summary{padding:8px 0;font-size:16px;font-weight:500;color:var(--soft)}
 .agree details ul{padding:0 0 0 1.1em;font-size:15px;color:var(--soft);display:grid;gap:4px}
-form [type=submit]{justify-self:start;min-height:56px;padding:0 34px;border:0;border-radius:4px;background:var(--leaf);color:#fff;font:600 18px var(--sans);cursor:pointer}
-form [type=submit]:hover{background:#264b2b}form [type=submit]:disabled{opacity:.6;cursor:wait}
+form [type=submit],#inqok{justify-self:start;min-height:56px;padding:0 34px;border:0;border-radius:4px;background:var(--leaf);color:#fff;font:600 18px var(--sans);cursor:pointer}
+form [type=submit]:hover,#inqok:hover{background:#264b2b}form [type=submit]:disabled{opacity:.6;cursor:wait}
 .fail{color:var(--ribbon);font-weight:500}.fail:empty{display:none}
 .trap{display:none}
-.sent{padding:36px 32px;background:#fff;border:1px solid var(--line)}.sent p{margin-top:12px;color:var(--soft)}.sent:focus{outline:0}
+.sent p{margin:12px 0 24px;color:var(--soft)}.sent:focus{outline:0}
+form[hidden],.intro[hidden]{display:none}
 footer{background:var(--forest);color:#c8d4c9;padding:0 var(--gut) 44px;font-size:15px}
 footer .wrap{border-top:1px solid #ffffff2e;padding-top:44px}
 footer .logo{margin-bottom:20px}
@@ -191,7 +201,9 @@ footer span{display:inline-block;margin-right:20px}
  .ing strong{font-size:16px}.ing span{display:none}.ing button[aria-pressed=true]{border-color:var(--ribbon)}
  .ingtext{display:block;order:3;min-height:3.2em;margin-top:12px;font-size:16px;line-height:1.6;text-align:center;text-wrap:balance}
  .care{padding:24px 20px}
- #inquiry .wrap,form .row{grid-template-columns:minmax(0,1fr)}form [type=submit]{justify-self:stretch}.agree details{margin-left:0}.sent{padding:28px 20px}
+ form .row{grid-template-columns:minmax(0,1fr)}form [type=submit]{justify-self:stretch}.agree details{margin-left:0}
+ #buy .go{width:100%}#buy .go>*{flex:1 1 100%;justify-content:center}
+ dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}.bar{padding:6px 8px 6px 20px}.bar h2{font-size:21px}.body{flex:1;padding:20px 20px 32px}
  .why{grid-template-columns:minmax(0,1fr);gap:28px}
  .why>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
  .why b{font-size:40px;margin:0}
@@ -331,17 +343,35 @@ footer span{display:inline-block;margin-right:20px}
 <section id="buy"><div class="wrap">
  <div><h2>에어클렌징 비타 피톤치드 <span style="white-space:nowrap">No.5 : C3,</span><br>쿠팡에서 만나보세요</h2>
  <p>르셀라가 직접 판매하는 공식 제품입니다.</p>
- <p><strong>기업 및 대량 구매 문의도 환영합니다.</strong><br>아래 <a href="#inquiry">문의 양식</a>이나 전화, 이메일로 편하게 연락해 주세요.</p>
+ <p><strong>기업 및 대량 구매 문의도 환영합니다.</strong><br>문의 버튼이나 전화, 이메일로 편하게 연락해 주세요.</p>
  <p>제품 및 구매 문의 <a href="tel:16668258">1666-8258</a><br><a href="mailto:lecella.korea@gmail.com">lecella.korea@gmail.com</a></p></div>
- <a class="btn" href="https://www.coupang.com/vp/products/9743934178">쿠팡에서 구매하기</a>
+ <div class="go"><a class="btn" href="https://www.coupang.com/vp/products/9743934178">쿠팡에서 구매하기</a><button type="button" id="inqopen" aria-haspopup="dialog">대량 구매 문의</button></div>
 </div></section>
 
-<section id="inquiry"><div class="wrap">
+<section id="story"><div class="wrap">
+ <img src="images/ceo.webp" width="420" height="560" loading="lazy" alt="르셀라 조승아 대표">
  <div>
-  <h2>대량 구매 · 납품 문의</h2>
-  <p class="lead">매장·기관·단체 납품이나 제휴 문의를 남겨 주세요. 출시 예정인 대용량(2L·5L)도 미리 상담해 드립니다. 확인 후 순서대로 회신드립니다.</p>
-  <p class="tel">급한 문의는 <a href="tel:16668258" style="white-space:nowrap">1666-8258</a>로 연락 주세요.</p>
+  <h2>매일 머무는 공간의 향기가<br>당신의 하루를 결정합니다.</h2>
+  <blockquote><p>숲을 닮은 산뜻한 향기로<br>더 아늑하고 편안한 일상을 만들어 보세요.</p></blockquote>
+  <p class="about">르셀라는 집과 차 안 등 실내에서 매일 쓰는 탈취제와 방향제를 만듭니다. 첫 제품은 에어클렌징 비타 피톤치드입니다. 앞으로 더욱 업그레이드된 프리미엄 탈취·방향 제품으로 일상 속 더 많은 공간에 산뜻한 향기를 전하겠습니다.</p>
+  <div class="who"><h3>조승아 대표</h3><ul><li>스페이스뷰티 홍대역점 대표원장</li><li>맞춤형화장품조제관리사</li><li>아로마전문지도사 2급</li><li>피부미용 국가기술자격</li></ul></div>
  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <img class="logo" src="images/logo.svg" width="362" height="104" alt="르셀라 Le Cella">
+ <p><span>주식회사 르셀라</span><span>대표 조승아</span><span>사업자등록번호 164-87-03471</span><span>통신판매업신고 제2026-경기파주-2694호</span></p>
+ <p><span>경기도 파주시 문산읍 문산역로 107, 311호(청도훼미리코아)</span><span>고객센터 1666-8258</span><span>lecella.korea@gmail.com</span></p>
+ <p style="margin-top:14px">르셀라의 상표, 디자인, 문구, 이미지를 무단으로 도용하면 법적 책임을 물을 수 있습니다.</p>
+ <p style="margin-top:14px"><a href="privacy.html">개인정보 처리방침</a></p>
+ <p>© Lecella. All rights reserved.</p>
+</div></footer>
+
+<dialog id="inquiry" aria-labelledby="inqtitle">
+ <div class="bar"><h2 id="inqtitle">대량 구매 · 납품 문의</h2><button type="button" class="x" id="inqx" aria-label="닫기"></button></div>
+ <div class="body">
+ <p class="intro">매장·기관·단체 납품이나 제휴 문의를 남겨 주세요. 출시 예정인 대용량(2L·5L)도 미리 상담해 드립니다. 확인 후 순서대로 회신드립니다.</p>
  <form id="ask" action="https://api.web3forms.com/submit" method="post">
   <input type="hidden" name="access_key" value="">
   <input type="hidden" name="subject" value="[르셀라 홈페이지] 대량 구매 문의">
@@ -380,32 +410,14 @@ footer span{display:inline-block;margin-right:20px}
     <li>보유 기간: 접수일부터 1년 뒤 삭제</li>
     <li>접수 대행: 해외 서비스 Web3Forms를 거쳐 르셀라 이메일로 전달되며, 이때 정보가 국외로 이전됩니다.</li>
     <li>동의하지 않으셔도 됩니다. 이 경우 전화나 이메일로 문의해 주세요.</li>
-    <li><a href="privacy.html">개인정보 처리방침 전체 보기</a></li></ul></details>
+    <li><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></li></ul></details>
   </div>
   <p class="fail" id="fail" role="alert"></p>
   <button type="submit">견적·문의 보내기</button>
  </form>
-</div></section>
-
-<section id="story"><div class="wrap">
- <img src="images/ceo.webp" width="420" height="560" loading="lazy" alt="르셀라 조승아 대표">
- <div>
-  <h2>매일 머무는 공간의 향기가<br>당신의 하루를 결정합니다.</h2>
-  <blockquote><p>숲을 닮은 산뜻한 향기로<br>더 아늑하고 편안한 일상을 만들어 보세요.</p></blockquote>
-  <p class="about">르셀라는 집과 차 안 등 실내에서 매일 쓰는 탈취제와 방향제를 만듭니다. 첫 제품은 에어클렌징 비타 피톤치드입니다. 앞으로 더욱 업그레이드된 프리미엄 탈취·방향 제품으로 일상 속 더 많은 공간에 산뜻한 향기를 전하겠습니다.</p>
-  <div class="who"><h3>조승아 대표</h3><ul><li>스페이스뷰티 홍대역점 대표원장</li><li>맞춤형화장품조제관리사</li><li>아로마전문지도사 2급</li><li>피부미용 국가기술자격</li></ul></div>
+ <div class="sent" id="sent" tabindex="-1" hidden><h3></h3><p>확인 후 남겨 주신 연락처나 이메일로 순서대로 회신드리겠습니다. 급한 문의는 <a href="tel:16668258" style="white-space:nowrap">1666-8258</a>로 연락 주세요.</p><button type="button" id="inqok">닫기</button></div>
  </div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
- <img class="logo" src="images/logo.svg" width="362" height="104" alt="르셀라 Le Cella">
- <p><span>주식회사 르셀라</span><span>대표 조승아</span><span>사업자등록번호 164-87-03471</span><span>통신판매업신고 제2026-경기파주-2694호</span></p>
- <p><span>경기도 파주시 문산읍 문산역로 107, 311호(청도훼미리코아)</span><span>고객센터 1666-8258</span><span>lecella.korea@gmail.com</span></p>
- <p style="margin-top:14px">르셀라의 상표, 디자인, 문구, 이미지를 무단으로 도용하면 법적 책임을 물을 수 있습니다.</p>
- <p style="margin-top:14px"><a href="privacy.html">개인정보 처리방침</a></p>
- <p>© Lecella. All rights reserved.</p>
-</div></footer>
+</dialog>
 
 <script>
 {
@@ -424,15 +436,20 @@ menu.addEventListener('click',()=>open(!nav.classList.contains('open')));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('header'))open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){open(false);menu.focus()}});
+// 문의 팝업: 닫기 버튼, 바깥쪽, Esc로 닫습니다. 닫아도 적던 내용은 남습니다.
+const box=$('inquiry'),show=v=>{$('sent').hidden=!v;$('ask').hidden=v;box.querySelector('.intro').hidden=v};
+$('inqopen').addEventListener('click',()=>{show(false);box.showModal()});
+for(const k of ['inqx','inqok'])$(k).addEventListener('click',()=>box.close());
+let down;box.addEventListener('pointerdown',e=>down=e.target===box);box.addEventListener('click',e=>{if(down&&e.target===box)box.close()});
 // 문의 양식: 연락처와 이메일 중 하나를 확인한 뒤 Web3Forms로 보냅니다. access_key가 비어 있으면 미리보기로만 동작합니다.
 const ask=$('ask'),tel=$('tel'),mail=$('mail'),either=()=>tel.setCustomValidity(tel.value.trim()||mail.value.trim()?'':'연락처와 이메일 중 하나를 적어 주세요.');
 tel.addEventListener('input',either);mail.addEventListener('input',either);either();
 ask.addEventListener('submit',async e=>{e.preventDefault();
  const go=ask.querySelector('[type=submit]'),live=ask.elements.access_key.value;$('fail').textContent='';go.disabled=true;go.textContent='보내는 중';
  try{if(live){const res=await fetch(ask.action,{method:'POST',body:new FormData(ask),headers:{Accept:'application/json'}});if(!res.ok||!(await res.json()).success)throw 0}
-  const d=document.createElement('div');d.className='sent';d.tabIndex=-1;d.innerHTML='<h3>'+(live?'문의가 정상 접수되었습니다.':'미리보기 화면입니다. 실제로 보내지지는 않았습니다.')+'</h3><p>확인 후 남겨 주신 연락처나 이메일로 순서대로 회신드리겠습니다. 급한 문의는 <a href="tel:16668258" style="white-space:nowrap">1666-8258</a>로 연락 주세요.</p>';
-  ask.replaceWith(d);d.focus({preventScroll:true});$('inquiry').scrollIntoView()
- }catch{$('fail').textContent='문의를 보내지 못했습니다. 잠시 뒤 다시 누르시거나 1666-8258로 연락 주세요. 적으신 내용은 그대로 있습니다.';go.disabled=false;go.textContent='견적·문의 보내기'}});
+  $('sent').querySelector('h3').textContent=live?'문의가 정상 접수되었습니다.':'미리보기 화면입니다. 실제로 보내지지는 않았습니다.';
+  ask.reset();either();show(true);$('sent').focus()
+ }catch{$('fail').textContent='문의를 보내지 못했습니다. 잠시 뒤 다시 누르시거나 1666-8258로 연락 주세요. 적으신 내용은 그대로 있습니다.';}finally{go.disabled=false;go.textContent='견적·문의 보내기'}});
 // 첫 화면 영상은 한 번만 재생하고, 끝나거나 재생할 수 없으면 정지 사진으로 넘어갑니다.
 const film=$('film'),still=()=>film.classList.add('end');
 film.addEventListener('ended',still);film.addEventListener('error',still);
