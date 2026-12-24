@@ -7,7 +7,7 @@ https://lecella.co.kr 에 배포하는 한 페이지짜리 정적 사이트다. 
 - `public/index.html`: 페이지 전체(문구, 스타일, 스크립트)
 - `public/images/`: 이미지와 첫 화면 영상
 - `public/404.html`, `robots.txt`, `sitemap.xml`, `_headers`(보안 헤더)
-- `scripts/`: 빌드와 로컬 서버
+- `app/`, `next.config.mjs`: Cloudflare가 `next build`로 `out/`을 만들 때 필요한 최소 파일(화면은 `public/index.html`)
 - `tests/`: 빌드 결과 검사
 
 ## 실행과 검사
@@ -22,7 +22,7 @@ npm test       # 빌드한 뒤 out/ 검사
 
 ## 배포
 
-`main`에 푸시하면 Cloudflare Pages(프로젝트 `aircleansing`)가 `npm run build`를 실행하고 `out/`을 배포한다. `main` 푸시는 운영 배포이므로 승인을 받고 한다.
+`main`에 푸시하면 Cloudflare Pages(프로젝트 `aircleansing`)가 `next build`를 실행하고 `out/`을 배포한다. `main` 푸시는 운영 배포이므로 승인을 받고 한다.
 
 이전 Next.js 사이트는 커밋 `89c9ef6`에 있다.
 
