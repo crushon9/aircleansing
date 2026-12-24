@@ -4,9 +4,9 @@ https://lecella.co.kr 에 배포하는 한 페이지짜리 정적 사이트다. 
 
 ## 구조
 
-- `site/index.html`: 페이지 전체(문구, 스타일, 스크립트)
-- `site/images/`: 이미지와 첫 화면 영상
-- `site/404.html`, `robots.txt`, `sitemap.xml`, `_headers`(보안 헤더)
+- `public/index.html`: 페이지 전체(문구, 스타일, 스크립트)
+- `public/images/`: 이미지와 첫 화면 영상
+- `public/404.html`, `robots.txt`, `sitemap.xml`, `_headers`(보안 헤더)
 - `scripts/`: 빌드와 로컬 서버
 - `tests/`: 빌드 결과 검사
 
