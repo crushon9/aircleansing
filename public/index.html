@@ -395,8 +395,8 @@ footer span{display:inline-block;margin-right:20px}
    <label><input type="radio" name="희망 수량" value="300개 이상">300개 이상</label>
    <label><input type="radio" name="희망 수량" value="상담 후 결정">상담 후 결정</label></div></fieldset>
   <fieldset class="pick"><legend>관심 용량<small>선택</small></legend><div>
-   <label><input type="checkbox" name="관심 용량 500ml" value="예">500ml (No.5 : C3)</label>
-   <label><input type="checkbox" name="관심 용량 2L·5L(출시 예정)" value="예">대용량 2L·5L (출시 예정)</label></div></fieldset>
+   <label><input type="checkbox" name="관심 용량" value="500ml">500ml (No.5 : C3)</label>
+   <label><input type="checkbox" name="관심 용량" value="2L·5L(출시 예정)">대용량 2L·5L (출시 예정)</label></div></fieldset>
   <fieldset class="pick"><legend>필요한 서류<small>선택</small></legend><div>
    <label><input type="checkbox" name="견적서" value="필요">견적서</label>
    <label><input type="checkbox" name="세금계산서" value="필요">세금계산서</label></div></fieldset>
@@ -444,9 +444,15 @@ let down;box.addEventListener('pointerdown',e=>down=e.target===box);box.addEvent
 // 문의 양식: 연락처와 이메일 중 하나를 확인한 뒤 Web3Forms로 보냅니다. access_key가 비어 있으면 미리보기로만 동작합니다.
 const ask=$('ask'),tel=$('tel'),mail=$('mail'),either=()=>tel.setCustomValidity(tel.value.trim()||mail.value.trim()?'':'연락처와 이메일 중 하나를 적어 주세요.');
 tel.addEventListener('input',either);mail.addEventListener('input',either);either();
+// Web3Forms 메일에서는 한글 항목 이름이 깨지므로, 한글 항목은 모두 메일 본문(message)에 한 줄씩 적어 보냅니다.
+const letter=()=>{const all=new FormData(ask),out=new FormData(),lines=[];
+ for(const k of new Set(all.keys())){const v=all.getAll(k).map(x=>x.trim()).filter(Boolean).join(', ');
+  if(!v||k==='message')continue;if(/^[a-z_]+$/.test(k))out.append(k,v);else lines.push(`[${k}] ${v}`)}
+ const note=all.get('message').trim();if(note)lines.push(`[문의 내용] ${note}`);
+ out.append('message',lines.join('\n'));return out};
 ask.addEventListener('submit',async e=>{e.preventDefault();
  const go=ask.querySelector('[type=submit]'),live=ask.elements.access_key.value;$('fail').textContent='';go.disabled=true;go.textContent='보내는 중';
- try{if(live){const res=await fetch(ask.action,{method:'POST',body:new FormData(ask),headers:{Accept:'application/json'}});if(!res.ok||!(await res.json()).success)throw 0}
+ try{if(live){const res=await fetch(ask.action,{method:'POST',body:letter(),headers:{Accept:'application/json'}});if(!res.ok||!(await res.json()).success)throw 0}
   $('sent').querySelector('h3').textContent=live?'문의가 정상 접수되었습니다.':'미리보기 화면입니다. 실제로 보내지지는 않았습니다.';
   ask.reset();either();show(true);$('sent').focus()
  }catch{$('fail').textContent='문의를 보내지 못했습니다. 잠시 뒤 다시 누르시거나 1666-8258로 연락 주세요. 적으신 내용은 그대로 있습니다.';}finally{go.disabled=false;go.textContent='견적·문의 보내기'}});
